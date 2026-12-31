@@ -1,8 +1,10 @@
-# La Tour Eiffel · 埃菲尔铁塔第一人称 3D 观景
+# La Tour Eiffel · 巴黎铁塔漫游
 
-按 1:1 真实尺寸程序化生成的埃菲尔铁塔，周边是来自 OpenStreetMap 的真实巴黎街区。可以在塔下广场和战神广场自由行走，乘东、西塔柱的斜行电梯上一层、二层，再换乘直达电梯登顶俯瞰全城。
+[直接下载离线版](https://github.com/Tudor1713/La-Tour-Eiffel-game/releases/latest/download/index.html) · [完整发行包](https://github.com/Tudor1713/La-Tour-Eiffel-game/releases/latest) · [按键与触屏](#操作) · [开发](#开发)
 
-**直接用浏览器打开 `index.html` 就能玩**：单个文件约 1.5 MB，three.js 和地图数据都已内嵌，不需要联网，也不需要本地服务器。
+从战神广场的草坪起步，走进东塔柱的玻璃轿厢。斜行电梯沿塔腿的曲线向上，脚下的街区一点点展开。在二层换乘通往塔顶的直梯，隔着玻璃，能看到另一部轿厢迎面下降。
+
+下载 `index.html` 后用支持 WebGL 2 的桌面浏览器打开。场景、Three.js 和周边地图都在这个文件里，可以断网游览。
 
 ![从特罗卡德罗远眺](docs/screenshots/trocadero.jpg)
 
@@ -14,6 +16,14 @@
 | 东塔柱斜行电梯轿厢内 | 一层回廊，57.6 m |
 | ![塔顶](docs/screenshots/summit.jpg) | ![夜景](docs/screenshots/night.jpg) |
 | 塔顶露天平台，279.7 m | 夜间金色照明与探照灯 |
+
+## 第一次登塔
+
+1. 从「塔下」开始，走到东侧或西侧站台，按 `E` 呼叫电梯。进入轿厢后选 `2`，途中按住 `Shift` 可以加速。
+2. 到二层后换乘直梯，沿楼梯走上 279.7 米的露天平台。按 `L` 打开地标，右键望远，对照塞纳河寻找远处的建筑。
+3. 按 `T` 切到夜景，按 `H` 隐藏界面。想换一个角度，可从菜单直接回到战神广场。
+
+只想把塔身放进自己的场景，可看独立的 [Three.js 程序化模型](https://github.com/Tudor1713/eiffel-tower-threejs)。
 
 ## 操作
 
@@ -33,7 +43,7 @@
 
 开始菜单里可以选时间、画质（流畅 / 均衡 / 高清 / 极致）和起点（战神广场 / 塔下 / 一层 / 二层 / 塔顶）。也可以用地址参数直接指定，例如 `index.html?time=golden&quality=high&spawn=top`。
 
-## 需求对照
+## 铁塔与巴黎街区
 
 ### 1. 真实比例复刻
 
@@ -100,7 +110,7 @@
   - 提供四档画质预设。
 - **实测**：主通道约 100–240 次 draw call。
 
-## 相对原版（Kimi 生成版）的改动
+## 从初版到现在
 
 | | 原版 | 本版 |
 |---|---|---|
@@ -112,6 +122,8 @@
 | 工程 | 单文件手写 | ES 模块源码 + esbuild 打包成单文件，附带自动化试玩测试 |
 
 ## 开发
+
+测试脚本接受 `CHROMIUM_PATH` 环境变量，也可直接使用 Playwright 的 Chromium。脚本从模块 URL 解析入口，支持 Windows 盘符、空格和中文路径。
 
 ```bash
 npm install

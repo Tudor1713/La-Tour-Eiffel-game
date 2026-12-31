@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const verbose = process.argv.includes('--verbose');
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 320, height: 180 } });
-await page.goto('file://' + path.join(root, 'index.html') + '?shot&frames=1&quality=low&nohud');
+await page.goto(new URL('../index.html', import.meta.url).href + '?shot&frames=1&quality=low&nohud');
 await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 240000 });
 
 const report = await page.evaluate(() => {

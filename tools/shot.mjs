@@ -16,7 +16,7 @@ const page = await browser.newPage({ viewport: { width: +w, height: +h } });
 const logs = [];
 page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`));
 page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
-const url = 'file://' + path.join(root, 'index.html') + '?shot&' + query;
+const url = new URL('../index.html', import.meta.url).href + '?shot&' + query;
 const t0 = Date.now();
 await page.goto(url);
 try {

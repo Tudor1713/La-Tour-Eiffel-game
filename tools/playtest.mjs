@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = process.argv[2] || null;
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 800, height: 450 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-await page.goto('file://' + path.join(root, 'index.html') + '?shot&frames=1&spawn=base&nohud&quality=low');
+await page.goto(new URL('../index.html', import.meta.url).href + '?shot&frames=1&spawn=base&nohud&quality=low');
 await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 240000 });
 const err = await page.evaluate(() => window.__error);
 if (err) { console.error('boot error', err); process.exit(1); }

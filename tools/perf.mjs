@@ -1,9 +1,9 @@
 // Draw-call / triangle breakdown by object category for a few viewpoints.
 import { chromium } from 'playwright';
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const q = process.argv[2] || '';
-await page.goto('file://' + new URL('../index.html', import.meta.url).pathname + '?shot&frames=1&' + q);
+await page.goto(new URL('../index.html', import.meta.url).href + '?shot&frames=1&' + q);
 await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 240000 });
 const views = { champ: [0, 1.7, 262, 0, 0.22], base: [22, 0, 27, -2.3, 0.3], top: [0, 279.7, 7.3, Math.PI, -0.2], l2: [3, 115.73, 17.4, Math.PI, -0.1] };
 for (const [name, c] of Object.entries(views)) {
